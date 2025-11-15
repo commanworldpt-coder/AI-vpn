@@ -1,0 +1,79 @@
+{
+  "name": "ai-vpn",
+  "version": "1.0.0",
+  "description": "AI-powered Windows VPN desktop client",
+  "main": "src/main.js",
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:renderer\" \"npm:dev:electron\" \"npm:dev:backend\"",
+    "dev:renderer": "vite",
+    "dev:electron": "cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "dev:backend": "npm --prefix backend run dev",
+    "build": "vite build && npm run build:backend",
+    "build:backend": "npm --prefix backend run build",
+    "pack": "electron-builder --win",
+    "test": "vitest run",
+    "test:ui": "vitest --watch",
+    "lint": "eslint . --ext .js,.jsx",
+    "format": "prettier --write ."
+  },
+  "build": {
+    "appId": "com.aivpn.desktop",
+    "productName": "AI VPN",
+    "directories": {
+      "output": "dist"
+    },
+    "artifactName": "AI-VPN-Setup-${version}.${ext}",
+    "files": [
+      "dist/**",
+      "src/main.js",
+      "src/preload.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icons/app-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI VPN"
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.7",
+    "@testing-library/jest-dom": "^6.5.0",
+    "@testing-library/react": "^16.0.1",
+    "@vitejs/plugin-react": "^4.3.2",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^39.2.0",
+    "electron-builder": "^24.13.1",
+    "eslint": "^9.10.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.0",
+    "jsdom": "^25.0.1",
+    "nodemon": "^3.1.11",
+    "postcss": "^8.4.45",
+    "prettier": "^3.3.3",
+    "tailwindcss": "^3.4.13",
+    "vite": "^7.2.2",
+    "vitest": "^4.0.9"
+  },
+  "dependencies": {
+    "axios": "^1.7.4",
+    "clsx": "^2.1.1",
+    "dotenv": "^16.4.5",
+    "electron-updater": "^6.6.2",
+    "keytar": "^7.9.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "systeminformation": "^5.23.7"
+  }
+}
